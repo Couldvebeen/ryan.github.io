@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>和风衣橱 · 日本服饰精选</title>
+  <style>
+    /* ===== 全局重置 & 变量 ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1a1a;
+      --soft:      #f7f4ef;
+      --accent:    #c0392b;
+      --gold:      #b8860b;
+      --muted:     #888;
+      --border:    #e0dbd3;
+      --white:     #ffffff;
+      --radius:    12px;
+      --shadow:    0 4px 24px rgba(0,0,0,0.08);
+      --font-jp:   'Noto Serif SC', 'Georgia', serif;
+      --font-body: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--soft);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ===== 导航栏 ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 239, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-jp);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* 汉堡菜单（手机端） */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--ink);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5%;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1rem; color: var(--ink); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 5%;
+      background:
+        linear-gradient(135deg, rgba(247,244,239,0.85) 0%, rgba(247,244,239,0.6) 100%),
+        url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '和';
+      position: absolute;
+      font-size: 40vw;
+      font-family: var(--font-jp);
+      color: rgba(192,57,43,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-content { position: relative; max-width: 640px; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 1rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: var(--font-jp);
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border: 2px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* ===== 通用 Section ===== */
+    section { padding: 5rem 5%; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-jp);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      letter-spacing: 0.05em;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.8rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== 品牌区 ===== */
+    #brands { background: var(--white); }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .brand-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--soft);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+    }
+
+    .brand-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #ddd;
+    }
+
+    /* 占位图用渐变色块 */
+    .brand-card-img.placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-family: var(--font-jp);
+      color: var(--white);
+    }
+
+    .p1 { background: linear-gradient(135deg, #2c3e50, #4a6fa5); }
+    .p2 { background: linear-gradient(135deg, #8e44ad, #c0392b); }
+    .p3 { background: linear-gradient(135deg, #16a085, #2c3e50); }
+    .p4 { background: linear-gradient(135deg, #d35400, #c0392b); }
+    .p5 { background: linear-gradient(135deg, #27ae60, #2c3e50); }
+    .p6 { background: linear-gradient(135deg, #2980b9, #8e44ad); }
+
+    .brand-card-body { padding: 1.2rem 1.4rem 1.5rem; }
+
+    .brand-card-body h3 {
+      font-family: var(--font-jp);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .brand-card-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 99px;
+      background: rgba(192,57,43,0.1);
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== 上新区 ===== */
+    #new-arrivals { background: var(--soft); }
+
+    .arrivals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .item-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .item-card:hover { transform: translateY(-4px); }
+
+    .item-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .i1 { background: linear-gradient(160deg, #f5e6d3, #e8c9a0); }
+    .i2 { background: linear-gradient(160deg, #d4e8f0, #a0c4d8); }
+    .i3 { background: linear-gradient(160deg, #e8d4f0, #c4a0d8); }
+    .i4 { background: linear-gradient(160deg, #d4f0e8, #a0d8c4); }
+    .i5 { background: linear-gradient(160deg, #f0e8d4, #d8c4a0); }
+    .i6 { background: linear-gradient(160deg, #f0d4d4, #d8a0a0); }
+    .i7 { background: linear-gradient(160deg, #d4d4f0, #a0a0d8); }
+    .i8 { background: linear-gradient(160deg, #f0f0d4, #d8d8a0); }
+
+    .new-badge {
+      position: relative;
+    }
+
+    .new-badge::after {
+      content: 'NEW';
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .item-info { padding: 1rem 1.2rem 1.3rem; }
+
+    .item-info h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .item-info .brand-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .item-info .price {
+      margin-top: 0.6rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .item-info .price-original {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 0.4rem;
+      font-weight: 400;
+    }
+
+    /* ===== 信息区 ===== */
+    #info { background: var(--white); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .info-featured {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--soft);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .info-featured:hover { transform: translateY(-4px); }
+
+    .info-featured-img {
+      width: 100%;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #2c3e50, #c0392b);
+    }
+
+    .info-featured-body { padding: 1.5rem; }
+
+    .info-featured-body .tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .info-featured-body h3 {
+      font-family: var(--font-jp);
+      font-size: 1.3rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .info-featured-body p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .info-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--soft);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .info-item:hover {
+      background: #f0ebe2;
+      border-left-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .info-item-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .n1 { background: linear-gradient(135deg, #f5e6d3, #e8c9a0); }
+    .n2 { background: linear-gradient(135deg, #d4e8f0, #a0c4d8); }
+    .n3 { background: linear-gradient(135deg, #e8d4f0, #c4a0d8); }
+    .n4 { background: linear-gradient(135deg, #d4f0e8, #a0d8c4); }
+
+    .info-item-text h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .info-item-text p  { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+    .info-item-text .date { font-size: 0.72rem; color: #bbb; margin-top: 0.3rem; }
+
+    /* ===== 底部 ===== */
+    footer {
+      background: var(--ink);
+      color: #ccc;
+      padding: 3.5rem 5% 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid #333;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-jp);
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-brand h3 span { color: var(--accent); }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: #999;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      color: var(--white);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-col ul li a {
+      font-size: 0.83rem;
+      color: #999;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    /* 社交媒体按钮 */
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .social-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* 微信 */
+    .btn-wechat {
+      background: #07c160;
+      color: #fff;
+    }
+
+    .btn-wechat:hover { background: #06ad56; transform: translateY(-2px); }
+
+    /* 小红书 */
+    .btn-xiaohongshu {
+      background: #fe2c55;
+      color: #fff;
+    }
+
+    .btn-xiaohongshu:hover { background: #e5264c; transform: translateY(-2px); }
+
+    /* 微信弹窗 */
+    .wechat-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wechat-modal.open { display: flex; }
+
+    .wechat-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      max-width: 300px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .wechat-box h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .wechat-box p  { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+
+    .qr-placeholder {
+      width: 160px;
+      height: 160px;
+      background: #f0f0f0;
+      border-radius: 12px;
+      margin: 0 auto 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border: 2px dashed #ddd;
+    }
+
+    .close-modal {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 1.5rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .close-modal:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-bottom p { font-size: 0.78rem; color: #666; }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 900px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { min-height: 80vh; }
+
+      .brands-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .brand-card-img.placeholder { height: 140px; font-size: 1.8rem; }
+
+      .arrivals-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .item-img { height: 180px; font-size: 2.2rem; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+
+      .btn-outline { margin-left: 0; margin-top: 0.8rem; }
+      .hero-btns { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+    }
+
+    @media (max-width: 400px) {
+      .brands-grid  { grid-template-columns: 1fr; }
+      .arrivals-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== 滚动动画 ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="nav-logo">和風<span>衣橱</span></div>
+  <ul class="nav-links">
+    <li><a href="#brands">品牌</a></li>
+    <li><a href="#new-arrivals">上新</a></li>
+    <li><a href="#info">资讯</a></li>
+    <li><a href="#footer">联系我</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- 手机端菜单 -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#brands"       onclick="closeMenu()">品牌</a>
+  <a href="#new-arrivals" onclick="closeMenu()">上新</a>
+  <a href="#info"         onclick="closeMenu()">资讯</a>
+  <a href="#footer"       onclick="closeMenu()">联系我</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Japanese Fashion · 日本服饰</span>
+    <h1>穿上<em>和风</em><br>感受东瀛美学</h1>
+    <p>精选日本原创品牌，从街头潮流到传统和风，带你探索最真实的日本服饰文化。</p>
+    <div class="hero-btns">
+      <a href="#brands"       class="btn btn-primary">探索品牌</a>
+      <a href="#new-arrivals" class="btn btn-outline">查看上新</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 品牌区 ===== -->
+<section id="brands">
+  <div class="section-header fade-in">
+    <span class="label">Brand Gallery</span>
+    <h2>精选品牌</h2>
+    <p>从Harajuku街头到京都传统工坊，汇聚日本最具代表性的服饰品牌</p>
+  </div>
+
+  <div class="brands-grid">
+    <div class="brand-card fade-in">
+      <div class="brand-card-img placeholder p1">COMME</div>
+      <div class="brand-card-body">
+        <h3>Comme des Garçons</h3>
+        <p>川久保玲的解构主义美学，打破常规的前卫设计，东京时尚的精神图腾。</p>
+        <span class="brand-tag">前卫 · 解构</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-in">
+      <div class="brand-card-img placeholder p2">ISSEY</div>
+      <div class="brand-card-body">
+        <h3>Issey Miyake</h3>
+        <p>三宅一生的褶皱哲学，将科技与传统织物工艺完美融合，穿着即艺术。</p>
+        <span class="brand-tag">褶皱 · 艺术</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-in">
+      <div class="brand-card-img placeholder p3">UNIQLO</div>
+      <div class="brand-card-body">
+        <h3>UNIQLO</h3>
+        <p>极简主义的生活方式品牌，以高品质基本款重新定义日常穿搭的可能性。</p>
+        <span class="brand-tag">极简 · 日常</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-in">
+      <div class="brand-card-img placeholder p4">KENZO</div>
+      <div class="brand-card-body">
+        <h3>Kenzo</h3>
+        <p>高田贤三以花卉与自然为灵感，将东方色彩美学带入西方时尚舞台。</p>
+        <span class="brand-tag">花卉 · 色彩</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-in">
+      <div class="brand-card-img placeholder p5">SACAI</div>
+      <div class="brand-card-body">
+        <h3>Sacai</h3>
+        <p>阿部千登势的混搭哲学，将对立元素并置，创造出独特的双重性美学。</p>
+        <span class="brand-tag">混搭 · 双重性</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-in">
+      <div class="brand-card-img placeholder p6">KAPITAL</div>
+      <div class="brand-card-body">
+        <h3>Kapital</h3>
+        <p>来自冈山的牛仔文化传奇，将日本工匠精神与美式复古完美结合。</p>
+        <span class="brand-tag">工匠 · 复古</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 上新区 ===== -->
+<section id="new-arrivals">
+  <div class="section-header fade-in">
+    <span class="label">New Arrivals</span>
+    <h2>最新上架</h2>
+    <p>每周精选更新，第一时间掌握日本服饰最新动态</p>
+  </div>
+
+  <div class="arrivals-grid">
+    <div class="item-card new-badge fade-in">
+      <div class="item-img i1">👘</div>
+      <div class="item-info">
+        <h4>和柄刺绣衬衫</h4>
+        <div class="brand-name">Kapital · 2026 SS</div>
+        <div class="price">¥1,280 <span class="price-original">¥1,680</span></div>
+      </div>
+    </div>
+
+    <div class="item-card new-badge fade-in">
+      <div class="item-img i2">🧥</div>
+      <div class="item-info">
+        <h4>褶皱技术外套</h4>
+        <div class="brand-name">Issey Miyake · Pleats Please</div>
+        <div class="price">¥3,560</div>
+      </div>
+    </div>
+
+    <div class="item-card new-badge fade-in">
+      <div class="item-img i3">👗</div>
+      <div class="item-info">
+        <h4>不对称层叠连衣裙</h4>
+        <div class="brand-name">Comme des Garçons</div>
+        <div class="price">¥4,200</div>
+      </div>
+    </div>
+
+    <div class="item-card new-badge fade-in">
+      <div class="item-img i4">🩳</div>
+      <div class="item-info">
+        <h4>靛蓝染色宽裤</h4>
+        <div class="brand-name">Kapital · Indigo Series</div>
+        <div class="price">¥980 <span class="price-original">¥1,200</span></div>
+      </div>
+    </div>
+
+    <div class="item-card fade-in">
+      <div class="item-img i5">🧣</div>
+      <div class="item-info">
+        <h4>手织羊毛围巾</h4>
+        <div class="brand-name">Sacai · AW Collection</div>
+        <div class="price">¥760</div>
+      </div>
+    </div>
+
+    <div class="item-card fade-in">
+      <div class="item-img i6">👔</div>
+      <div class="item-info">
+        <h4>极细纹理POLO衫</h4>
+        <div class="brand-name">UNIQLO U · Lemaire</div>
+        <div class="price">¥299</div>
+      </div>
+    </div>
+
+    <div class="item-card fade-in">
+      <div class="item-img i7">🥻</div>
+      <div class="item-info">
+        <h4>现代改良浴衣</h4>
+        <div class="brand-name">京都匠人工坊</div>
+        <div class="price">¥2,100</div>
+      </div>
+    </div>
+
+    <div class="item-card fade-in">
+      <div class="item-img i8">🧤</div>
+      <div class="item-info">
+        <h4>刺绣棒球外套</h4>
+        <div class="brand-name">Kenzo · Tiger Series</div>
+        <div class="price">¥3,800 <span class="price-original">¥4,500</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 信息区 ===== -->
+<section id="info">
+  <div class="section-header fade-in">
+    <span class="label">Fashion Info</span>
+    <h2>时尚资讯</h2>
+    <p>深度解读日本时尚文化，从东京街头到设计师访谈</p>
+  </div>
+
+  <div class="info-grid fade-in">
+    <!-- 主推文章 -->
+    <div class="info-featured">
+      <div class="info-featured-img">🗼</div>
+      <div class="info-featured-body">
+        <span class="tag">深度报道</span>
+        <h3>2026东京时装周：解构与重建的美学对话</h3>
+        <p>本季东京时装周以"间（Ma）"为主题，众多设计师从日本传统空间美学出发，探索服装与身体之间的空白地带。Comme des Garçons的川久保玲再次以颠覆性的廓形引发热议……</p>
+        <br>
+        <a href="#" class="btn btn-primary" style="font-size:0.82rem; padding:0.6rem 1.4rem;">阅读全文 →</a>
+      </div>
+    </div>
+
+    <!-- 文章列表 -->
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-item-img n1">🌸</div>
+        <div class="info-item-text">
+          <h4>原宿风格进化史：从Lolita到Y2K的轮回</h4>
+          <p>从90年代的暗黑系到当代的混搭美学，原宿街头如何成为全球潮流的试验场。</p>
+          <div class="date">2026-05-20</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-item-img n2">🧵</div>
+        <div class="info-item-text">
+          <h4>日本传统织物工艺：西阵织的现代复兴</h4>
+          <p>京都西阵织如何在当代设计师的手中焕发新生，走进国际时尚舞台。</p>
+          <div class="date">2026-05-15</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-item-img n3">🎌</div>
+        <div class="info-item-text">
+          <h4>穿搭指南：如何用日系单品打造通勤造型</h4>
+          <p>五套以UNIQLO为基础、搭配设计师单品的实用通勤穿搭方案。</p>
+          <div class="date">2026-05-10</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-item-img n4">🏮</div>
+        <div class="info-item-text">
+          <h4>访谈：Sacai主理人阿部千登势谈设计哲学</h4>
+          <p>"我始终相信，服装应该是穿着者个性的延伸，而非对抗。"</p>
+          <div class="date">2026-05-05</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 底部 ===== -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>和風<span>衣橱</span></h3>
+      <p>一个热爱日本服饰文化的个人站点，分享品牌故事、穿搭灵感与时尚资讯。</p>
+
+      <div class="social-links" style="margin-top:1.5rem;">
+        <!-- 微信按钮 -->
+        <button class="social-btn btn-wechat" onclick="openWechat()">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.064-6.122h.002zm-3.318 2.187c.537 0 .972.44.972.982a.976.976 0 0 1-.972.983.976.976 0 0 1-.972-.983c0-.542.435-.982.972-.982zm4.484 0c.537 0 .972.44.972.982a.976.976 0 0 1-.972.983.976.976 0 0 1-.972-.983c0-.542.434-.982.972-.982z"/>
+          </svg>
+          微信
+        </button>
+
+        <!-- 小红书按钮 -->
+        <a class="social-btn btn-xiaohongshu" href="https://www.xiaohongshu.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-.5 5.5h1v2h2v1h-2v2h-1v-2h-2v-1h2v-2zm-4 5h9v1h-9v-1zm0 2.5h9v1h-9v-1zm0 2.5h6v1h-6v-1z"/>
+          </svg>
+          小红书
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>导航</h4>
+      <ul>
+        <li><a href="#brands">品牌介绍</a></li>
+        <li><a href="#new-arrivals">最新上架</a></li>
+        <li><a href="#info">时尚资讯</a></li>
+        <li><a href="#">关于我</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>标签</h4>
+      <ul>
+        <li><a href="#">#原宿风格</a></li>
+        <li><a href="#">#和服文化</a></li>
+        <li><a href="#">#日系穿搭</a></li>
+        <li><a href="#">#设计师品牌</a></li>
+        <li><a href="#">#东京时装周</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 和風衣橱 · 个人站点 · 内容仅供参考</p>
+    <p style="font-size:0.72rem; color:#555;">Made with ❤️ for Japanese Fashion</p>
+  </div>
+</footer>
+
+<!-- ===== 微信二维码弹窗 ===== -->
+<div class="wechat-modal" id="wechatModal" onclick="closeWechat(event)">
+  <div class="wechat-box">
+    <h3>📱 微信扫码关注</h3>
+    <p>扫描下方二维码，添加微信好友或关注公众号</p>
+    <div class="qr-placeholder">
+      <!-- 替换为你的真实二维码图片 -->
+      <!-- <img src="your-wechat-qr.png" alt="微信二维码" style="width:100%;border-radius:8px;"> -->
+      📷 你的二维码
+    </div>
+    <button class="close-modal" onclick="closeWechat()">关闭</button>
+  </div>
+</div>
+
+<script>
+  // ===== 汉堡菜单 =====
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ===== 微信弹窗 =====
+  function openWechat() {
+    document.getElementById('wechatModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeWechat(e) {
+    if (!e || e.target === document.getElementById('wechatModal') || !e.target.closest('.wechat-box')) {
+      document.getElementById('wechatModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  // ===== 滚动淡入动画 =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
